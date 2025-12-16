@@ -1,0 +1,9 @@
+\section{Lineares Programmieren, lowest feasible point}
+\subsection{{Prune and Search}} 
+\textbf{Prune:} Constraint weg
+\textbf{Search:} Schnittpunkte der Constraints mit der Linie werden berechnet, wenn Optimum an der Schnittstelle liegt wird es gefunden sonst bestimmt die Steigung das Optimum.\\
+\textbf{Laufzeit:}
+Lösung eines linearen Programms (LP) in zwei Dimensionen wiederholt diesen Vorgang, bis die Anzahl der Einschränkungen eine kleine Konstante ist. Dann wird das verbleibende kleine LP in $O(1)$-Zeit gelöst, und das Ergebnis wird zurückgegeben. Die Worst-Case-Laufzeit $T(n)$ :
+$T(n) = O(n) + T\left(\frac{3}{4} n\right), \quad T(1) = O(1).$
+expandiert zu
+$T(n) = O(n) + O\left(\frac{3}{4} n\right) + O\left(\left(\frac{3}{4}\right)^2 n\right) + \dots + O(1) = O(n).$

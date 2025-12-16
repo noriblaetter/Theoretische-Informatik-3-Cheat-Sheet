@@ -1,0 +1,266 @@
+\section{Randomisierte Algorithmen}
+
+\subsection{Closest Pair (Las Vegas)}
+\textbf{Gegeben:} Punktemenge $P=\{p_1, \dots, p_n\} \in \mathbb{R}^2$.\\
+\textbf{Gesucht:} $p,q \in P,\ p\not=q : \overline{pq} \leq \overline{p'q'}\ \forall p',q' \in P,\  p'\not=q'$\\
+Vergleichsbasiert untere Schranke $O(n\ log(n))$, Brute Force $O(n^2)$\\ erwartet $O(n)$:
+
+\begin{algorithmic}
+    \State \rule{\linewidth}{0.4pt}
+    \State \textbf{Input:} Point set $P$
+    \State \textbf{Output:} $\min\limits_{p,q\in P, p\neq q} |pq|$
+    \State Randomly permute $P$ to $\{p_1, p_2, \dots, p_n\}$
+    \State $\delta_2 \gets |p_1p_2|$
+    \State $D \gets$ grid structure with cell width $\delta_2$, containing $p_1, p_2$
+    \For{$i \gets 3$ to $n$}
+        \State Put $p_i$ into $D$
+        \State Check 9 relevant grid cells for new closest pair with $p_i$
+        \If{no $p_j$ exists with $j < i$ and $|p_j p_i| < \delta_{i-1}$}
+            \State $\delta_i \gets \delta_{i-1}$
+        \Else
+            \State $\delta_i \gets \min\limits_{j<i} |p_jp_i|$
+            \State $D\gets$ grid structure with cell width $\delta_i$, containing $p_1, \dots, p_i$
+        \EndIf
+    \EndFor
+    \State \Return $\delta_n$
+    \State \rule{\linewidth}{0.4pt}
+\end{algorithmic}
+
+\vspace{0.25cm}
+Da P (u.a.r) ist WS dass Einfügen von $p_i$ zum Neuaufbau führt $\leq \frac{2}{i}$, da genau 2 von i Punkten zu Neubau füheren.
+$\implies$ $E(Kosten\ von\ p_i) = P(teuer) \cdot O(i) + P(billig) \cdot O(1)
+=O(\frac{2}{i}) \cdot O(i) + O(1)
+= O(1)$ \\
+Für alle Einfügungen dann insgesamt \textbf{erwartet} $O(n)$. 
+
+\subsection{Krager MinCut (Monte Carlo)}
+\textbf{Gegeben:} ungewichteter, ungerichteter Multigraph $G(V,E)$
+\textbf{Gesucht:} Partition $V=V_1 \mathop{\dot\cup} V_2$  mit $V_1,V_2\neq \emptyset$ sodass der induzierte Schnitt 
+\[cut(G, V_1):=\bigl\{\{v,w\}\in E: v\in V_1, w\in V-V_1 \bigr\}\] minimale Kardinalität hat.\\
+Lfz: $O(n^2 \log^3 n)$, MinCut wird mit WS $\Omega(1-1/n)$ bestimmt:
+\begin{algorithmic}
+    \State \rule{\linewidth}{0.4pt}
+    \For{$i \gets 1$ to $n-2$}
+        \State Select a random edge $\{v,w\}$
+        \State Contract nodes $v$ and $w$
+    \EndFor
+    \State \Return  Vertex sets corresponding to two surviving nodes
+    \State \rule{\linewidth}{0.4pt}
+\end{algorithmic}
+
+\textbf{lem:} Betrachte einen Multigraph $G(V,E)$, der einen MinCut mit Wert $k$ enthält. Dann gilt: $G$ hat mindestens $\frac{kn}{2}$ Kanten.
+Proof: jeder knoten hat bei Mincut k auch mindestens Grad k.
+
+\textbf{lem:} Sei $(X,V-X)$ ein fixer MinCut. Unter der Annahme, dass in den $i-1$ vorherigen Kontraktionen keine Kante diese MinCuts kontrahiert wurde, 
+ist die Wahrscheinlichkeit, bei der $i$-ten Kontraktion keine Kante dieses MinCuts zu kontrahieren 
+mindestens $\mathbb{P}(E_i|\bigcap_{j=1}^{i-1}E_j) \geq 1-\frac{2}{n-i+1}=\frac{n-i-1}{n-i+1}$. 
+
+\textbf{lem:} Die Wahrscheinlichkeit, dass obiger Algorithmus einen fixen MinCut findet ist mindestens $\mathbb{P}(\bigcap_{i=1}^{k-2}E_i)=\mathbb{P}(E_1)\cdot\mathbb{P}(E_2|E_1)\cdot\mathbb{P}(E_3|E_1 \cap E_2)...=\frac{2}{n(n-1)} \leq\frac{1}{n^2}$
+
+Dadurch, dass wir den Algorithmus $n^2/2$ oft wiederholen und den Cut mit kleinstem Gewicht zurück geben, können wir die Erfolgswahrscheinlichkeit deutlich erhöhen:
+
+\textbf{lem:} Bei $n^2/2$ Wiederholungen ist die Wahrscheinlichkeit, einen fixen MinCut zu finden mindestens $1-1/e$.
+
+Durch weitere Wiederholungen lässt sich die Erfolgswahrscheinlichkeit beliebig verbessern, so führen z.B. $c\cdot \log n  \cdot \frac{n^2}{2}$ Wiederholungen zu einer Erfolgswahrscheinlichkeit von mindestens $1-\frac{1}{n^c}$
+
+\subsection{Krager Stein MinCut}
+\textbf{lem:} Die Wahrscheinlichkeit, dass man von einem fixen MinCut bei $n-n/\sqrt{2}-1$ Kontraktionsschritten eine Kante dieses MinCuts kontrahiert, ist $\leq 1/2$.
+
+\textbf{lem:} Es gilt $T(n)=O(n^2 \log n)$.
+\textbf{lem:} Es gilt $P(n)\geq 1/\log n$.
+
+\begin{algorithmic}
+    \State \rule{\linewidth}{0.4pt}
+    \Function{KargerStein}{G}
+    \State $G_1' \gets$ graph after $n - \frac{\sqrt{n}}{2} - 1$ random contractions
+    \State $G_2' \gets$ graph after $n - \frac{\sqrt{n}}{2} - 1$ random contractions
+    \State $(C_1, V - C_1) \gets$  KargerStein($G'_1$)
+    \State $(C_2, V - C_2) \gets$  KargerStein($G'_2$)
+    \State \Return smaller of the two cuts
+\EndFunction
+\State \rule{\linewidth}{0.4pt}
+\end{algorithmic}
+
+\textbf{lem:} Wiederholen wir KargerStein $\log n$ mal, erreichen wir eine Erfolgswahrscheinlichkeit von $1-1/e$. 
+
+\subsection{LV vs. MC}
+LV: liefert immer korrektes Ergebnis, Lfz. von Zufall abhängig.\\
+MC: fixe Lfz. für gegebene Fehlerschwelle, kann falsches Ergebnis liefern abhängig von Zufall.\\
+LV $\rightarrow$ MC: $MC\ Lfz. = erw. O(f(n))$ LV $\alpha \cdot f(n)$ durchlaufenlassen, entweder bis dahin tereminiert oder iwas ausgeben.
+FehlerWS $\leq \frac{1}{\alpha}$ (Markov)\\
+MC $\rightarrow$ LV: MC Lfz. f(n), ErfolgsWS p(n), CheckerAlg. Lfz g(n):
+1.MC laufen, 2.CheckerAlg evtl. zu 1. zurück. erwart Lfz $\frac{f(n)+g(n)}{p(n)}$.
+
+
+\subsection{Matrix Multiplikation Monte Carlo}
+Gegeben $A,B,C \in \mathbb{R}^{n\times n}$ möchten wir wissen, ob $A\cdot B=C$.
+\begin{algorithmic}
+    \State \rule{\linewidth}{0.4pt}
+    \State Choose $r \in \{0,1\}^n$ uniformly at random (u.a.r)
+    \State Check whether $A(Br) = Cr$
+    \State \rule{\linewidth}{0.4pt}
+\end{algorithmic}
+Lfz: $O(n^2)$ mit konst. einseitiger FehlerWS.
+Freivalds kann nur sagen, wenn es falsch ist.
+\textbf{lem:} Falls $AB\neq C$ gilt: $P(A(Br)=Cr)\leq 1/2$.
+Sei $D\ \not= 0$ aber $Dr=0$:
+Sei S erste Zeile aus Dr: $S=\sum_{j=1}^{n}d_{1j} \cdot r_j$
+$r_2,...,r_n$ fixieren und $r_1$ nach S=0 auflösen.
+$r_1=-\frac{\sum_{j=2}^{n}d_{1j}}{d_{11}}$
+
+\subsection{QuickSort (LV)}
+\begin{algorithmic}
+    \State \rule{\linewidth}{0.4pt}
+    \Function{RandQuickSort}{$A[1 \dots n]$}
+        \State Pick $i \in \{1, \dots, n\}$ uniformly at random
+        \State Partition $A$ into $A_L$, $A[i]$, $A_R$
+        \State RandQuickSort{($A_L$)}
+        \State RandQuickSort{($A_R$)}
+    \EndFunction
+    \State \rule{\linewidth}{0.4pt}
+\end{algorithmic}
+Lfz. $O(n\ log(n))$ idealerweise pivot i ist der Median.
+Proof: Vergleich $s_i$ und $s_i$ $\Leftrightarrow $ $s_i$ oder $s_i$ das erste Element aus $\{s_i,...,s_j\}$ in $\pi$ ist.
+$\implies P($Vergleich $s_i$ und $s_i)= \frac{2}{i-j+1}$
+E(Anz. Vergl.)=$\sum_{i=1}^{n-1}\sum_{j=i+1}^{n} \frac{2}{i-j+1} \approx O(n\ log(n))$
+
+
+\subsection{KSelect (deterministisch) in O(n)}
+Berechnet k-größtes Element 
+\begin{algorithmic}
+    \State \rule{\linewidth}{0.4pt}
+    \Function{Select}{$A[1 \dots n], k$}
+        \State Build $\lceil n/5 \rceil$ groups of 5 elements each
+        \For{each group $i$}
+            \State Determine its median $m_i$, $i = 1, \dots, \lceil n/5 \rceil$
+        \EndFor
+        \State Set $M = \{ m_i : i = 1, \dots, \lceil n/5 \rceil \}$
+        \State $\widetilde{m} \gets$ Select{($M, |M|/2$)}
+        \State Partition $A$ into $A_L$, $\widetilde{m}$, and $A_R$
+        
+        \If{$|A_L| = k - 1$}
+            \State \Return $\widetilde{m}$
+        \ElsIf{$|A_L| \geq k$}
+            \State \Return Select{($A_L, k$)}
+        \Else
+            \State \Return Select{($A_R, k - |A_L|$)}
+        \EndIf
+    \EndFunction
+    \State \rule{\linewidth}{0.4pt}
+\end{algorithmic}
+
+Median: O(n): Bsp. 5: 
+$\tilde{m}$  Median der Mediane in 5er Gr., in jeder GR sind 2 Elemente echt kl als $m_i$, d.h. es ex mind. $\frac{n}{10}+\frac{2n}{10}=\frac{3n}{10}$ Elemente kl. $\tilde{m}$.
+Wenn wir rekursiv aufrufen ist die gr. Gruppe schlimmstenfalls $\frac{7n}{10}$ groß
+$T(n)=O(n)+T(\frac{n}{5}) +T(\frac{7n}{10})$
+
+\subsection{RandKSelect (randomisiert)(LV) erw.O(n)}
+\begin{algorithmic}
+    \State \rule{\linewidth}{0.4pt}
+    \Function{RandSelect}{$A[1 \dots n], k$}
+        \State Pick $i \in \{1, \dots, n\}$ uniformly at random
+        \State Partition $A$ into $A_L$, $A[i]$, and $A_R$
+        
+        \If{$|A_L| = k - 1$}
+            \State \Return $A[i]$
+        \ElsIf{$|A_L| \geq k$}
+            \State \Return RandSelect{($A_L, k$)}
+        \Else
+            \State \Return RandSelect{($A_R, k - |A_L|$)}
+        \EndIf
+    \EndFunction
+    \State \rule{\linewidth}{0.4pt}
+\end{algorithmic}
+
+$T(n)=n+\frac{1}{n}\sum_{i=0}^{n}(T(max(i,n-i+1))) = n+\frac{2}{n}\sum_{i=\lfloor\frac{n}{2}\rfloor}^{n-1}(T(i))$;
+Per Induktion $n-1 \rightarrow n$: $T(n)\leq c \cdot n$ 
+
+
+
+
+
+
+\subsection{Hashing}
+\textbf{Gegeben:} Universum $U=\{=0,...,N-1\}$, SchlüsselMenge $S \subset U, |S|=n$ Hashtafel T der Größe t. \\
+\textbf{Gesucht:} Hashfunktion $h:U \rightarrow \{0,...,t-1\}$ mit $c_x(S) \leq \left\lceil\frac{|S|}{t} \right\rceil$.
+$c_x(S)=|\{y \in S:h(y)=h(x)\}|$  gleichmäßg vert.\\
+\textbf{Es ex keine Superhashfunktion:}
+Seien $U, t, h$  gegeben, $|U|=k$. Dann gibt es für alle $n$ mit $1\leq n\leq  k/t$ ein $S\subset U$ mit $|S|=n$,  mit $c_{\max}(S)=n$. Hierbei ist $c_{\max}(S)=\max_{x\in S} c_x(S)$.
+Proof: Nach Schubfachprinzip ex. $0\leq i \leq t : |h^{-1}(i)|\geq \frac{k}{t} \geq n$. Wähle dann als S die Menge die in dieser Schublade liegt.\\
+\vspace{-0.25cm}
+\subsubsection*{Hashing mit Verkettung}
+Jede Schublade ist Kopf linearer Liste. Platzbed. $O(t+n)$
+Belegungsfaktor(durchsch. Anzahl pro Eintrag): $\beta = \frac{n}{t}$\\
+Sei h verteilt U gleichmäßg über T (unrealistisch) (Zugriffe auch nicht zufällig):
+$\implies$ Sei $x\in U-S$ zufällig und $n\leq N/2$. Dann ist die erwartete Suchzeit nach $x$ in $O(1+\beta)$.
+%Beweis?
+Im Folgenden sei $l_i=|\{x\in S: h(x)=i\}|$, $\sum l_i=n$
+Sei $x\in S$ zufällig (gleichverteilt). Dann ist die erwartete Zugriffszeit für $x$ in $O(1+ \frac{1}{n}\sum_{i=0}^{t-1} \frac{l_i(l_i+1)}{2})$.\\
+Für $S\in$ $U \choose n$ zufällig, ist die erwartete Zugriffszeit auf ein $x\in S$ in $O(1+\frac{3}{2}\beta\cdot e^\beta)$. (bei sinnvollem $\beta$ konstante Zeit)\\
+\vspace{-0.25cm}
+\subsubsection*{Pefektes Hashing}
+Sei $\mathcal{H}$ eine Menge von Hashfunktionen $U\rightarrow \{0, \dots, t-1\}$. Dann heisst $\mathcal{H}$ $c$-unversell falls gilt:
+		$\frac{|\{h\in \mathcal{H}: h(x)=h(y)\}|}{|\mathcal{H}|}\leq \frac{c}{t}$
+	
+für ein $c>1$.
+
+Für $a,b \in [0, \dots, N-1]$ sei $h_{a,b}: x\mapsto ((ax+b) \mod N) \mod t$ und sei $N$ eine Primzahl. Dann ist die Klasse $\mathcal{H}=\{h_{a,b}: 0\leq a,b\leq N-1\}$ $c$-universell mit $c=\frac{\lceil N/m\rceil}{N/m}\approx 1$.
+Benutzt man Hashing mit Verkettung und wählt man $h\in \mathcal{H}$ zufällig gleichverteilt aus einer $c$-universellen Familie $\mathcal{H}$ von Hashfunktionen, dann ist die \emph{erwartete} Zugriffszeit $O(1+c\beta)$ für \emph{beliebige} Mengen $S\subseteq U$, $|S|=n$.
+
+\subsubsection*{Einstufiges, perfektes Hashing}
+Für zufällig gleichverteilt gewähltes $h\in \mathcal{H}$, wobei $\mathcal{H}$ eine $c$-universelle Familie von Hashfunktionen ist, gilt
+    $E(c_S(h))\leq {n \choose 2} \cdot \frac{c}{t}$
+Für $t> {n \choose 2}$ gibt es ein $h\in \mathcal{H}$ mit $h|_S$ injektiv.
+
+Für $t> 2 {n \choose 2}$ können wir in erwartet $O(n+t)$ Zeit ein $h\in \mathcal{H}$ finden mit $h|_S$ injektiv.
+
+Wir könnten somit direkt eine für $S$ injektive Hashfunktion finden, allerdings bräuchten wir dafür eine Hashtafel der Größe $\Omega(n^2)$. Im Folgenden wenden wir ein zweistufiges Hashingschema an, um den Gesamtplatzverbrauch auf $O(n)$ zu drücken.
+\subsubsection*{Zweistufiges, perfektes Hashing}
+Die erste Hashfunktion hasht maximal $\sqrt{n}$ Elemente in ein Bucket.
+Die zweite Hashfunktion verwendet innerhalb des Buckets eine zweite Hashtabelle der Größe $k^2$, wobei k die Elemente im Bucket sind. Wenn k maximal $\sqrt{n}$ sein kann, sind es maximal n pro Bucket. Diese quadratische Größe garantiert uns, dass wir eine injektive Hashfunktion finden können.
+Der Vorteil zum einstufigen Hashing: \textbf{weniger Platzverbrauch} \\
+Sei $c_S(h)=| \{(x,y)\in {S \choose 2}: h(x)=h(y)\} |$ . Offensichtlich gilt $c_S(h)=0 \Leftrightarrow h|_S$ ist injektiv.
+
+Falls $t > \frac{n-1}{2}c$, dann existiert ein $h\in \mathcal{H}$ mit $c_S(h)\leq n$.
+
+Falls $t > (n-1)c$, dann gilt für mindest die Hälfte der $h\in \mathcal{H}$ $c_S(h)\leq n$.
+
+Wir können somit in erwarteter Linearzeit ein $h$ finden mit $c_S(h)\leq n$.
+
+Sei $B_i(h)=h|_S^{-1}(i)=\{x\in S: h(x)=i\}$, $S_i(h)=|B_i(h)|$.
+
+Es gilt:
+$c_S(h)=\sum_i {S_i(h)\choose 2}$ \\
+Für unser gewähltes $h$ gilt somit $\sum_i {S_i(h) \choose 2} \leq n$.
+
+
+Idee, für jede Menge $B_i(h)$ eine zweite Hashfunktion zu wählen, welche diese Elemente dann injektiv hasht.
+Wir können $B_i(h)$ injektiv in eine Hashtafel der Größe $S_i(h) \choose 2$ hashen (und die entsprechende Hashfunktion auch in Linearzeit finden). In Summe ist der \textbf{Platzverbrauch} wie oben gesehen $c_S(h)$.
+%alles reinkopiert 
+\subsection{Streaming Alg.}
+Wir betrachten ein Universum $U=[0, \dots, N-1]$, nach und nach werden $u\in U$ sichtbar. Aufgabe: Schätze die Anzahl $\emph{verschiedener}$ Elemente $u$ die bislang gesehen wurden.
+Lsg.: kl. Beobachtes Element $u_{min}$ Abspeichern und Abschätzung $\frac{|U|}{rang(u_{min})}$ nutzen, wobei man zufällig gleichvert. $f:U\rightarrow [0,1]$ nutzt um Verzerrungen zu korrigieren.
+
+\subsection{Zero Knowledge Proofs}
+Alice überzeugt Bob, indem sie einen zufällig permutierten Graphen \( H \) von \( G_1 \) oder \( G_2 \) sendet.  
+Bob wählt dann zufällig einen der beiden Graphen und fordert Alice auf, die Isomorphie zwischen diesem und \( H \) offenzulegen.  
+Wenn Alice \( \varphi \) wirklich kennt, kann sie immer korrekt antworten $\pi$ oder $\pi \circ  \phi^{-1}$, während ein Betrüger nur mit Wahrscheinlichkeit \( \frac{1}{2} \) raten könnte.  
+Nach \( k \) Wiederholungen sinkt die Täuschungswahrscheinlichkeit auf \( \frac{1}{2^k} \).
+$\phi V_1 \rightarrow V_2$ mit: $(v,w) \in E_1 \Leftrightarrow (\phi(v_1),\phi(v_2)) \in E_2$
+
+
+
+
+\subsection{Skiplisten randomis. alterna. zu 2-4Baum}
+$S\subseteq U$ Universum verwalten: Elemente einfügen, löschen, Minimum abfragen
+erwatet $O(log(n))$ worst case $O(n)$
+Jedes $x_i \in S$ zufällige Turmhöhe $h_i$ mit $\mathbb{P}(h_i=h)=2^{-(h+1)}$
+\textbf{lem:} Die erwartete Turmhöhe über einem $x_i$ ist 1.
+$\mathbb{P}(h_i \geq l)=2^{-k}$
+
+\subsection{Game Tree}
+Tiefe $d=2k$.
+Bei $4^k$ Blättern ex. rand. Alg. der nur $3^k$ Blätter evaluieren muss.
+Durch zufällige evaluationsreihenfolge der Kinder müssen wir nur einen der beiden Teilbäume der Kinder mit $WS=\frac{1}{2}$ evaluieren.
+Das gilt für Max Knoten die auf 1 und Min Knoten die auf 0 ausgewertet werden. (eins der Kinder muss auf 1 bzw. 0 sein). $E_{k}=2\ E_{k-1}+\frac{1}{2}\ 2\ E_{k-1}$
+Für innere Knoten die nicht auf 1(max), 0(min) ausgewertet werden betrachtet man dessen Kinder erwatete Anzahl zu evaluierender Blätter: $E_{k}=E_{k-1}+\frac{1}{2}E_{k-1}+E_{k-1}+\frac{1}{2}E_{k-1}$.

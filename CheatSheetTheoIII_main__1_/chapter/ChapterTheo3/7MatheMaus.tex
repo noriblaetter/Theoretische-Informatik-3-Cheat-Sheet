@@ -1,0 +1,50 @@
+\section{MaTheMaus}
+Tschebyscheff Ungleichung: nicht neg. ZV X mit $\mathbb{E}(X) = \mu \implies \mathbb{P}_r (X> \alpha \cdot \mu) \leq \frac{1}{\alpha}$\\
+Markov Ungleichung: $\mathbb{P}_r(X >= c) \leq \frac{\mathbb{E(X)}}{c}$\\
+\textbf{Beweis Markov Ungleichung:}  Indikatorfunktion 
+$\mathbb{1}_{\{X \geq c\}} =
+\begin{cases} 
+1, & \text{falls } X \geq c, \\
+0, & \text{falls } X < c.
+\end{cases}$
+Da \( X \geq c \cdot \mathbb{1}_{\{X \geq c\}} \) gilt, folgt für den Erwartungswert:
+$\mathbb{E}[X] \geq \mathbb{E}[c \cdot \mathbb{1}_{\{X \geq c\}}] = c \cdot \mathbb{P}(X \geq c). $
+Nach Umformen erhalten wir die Markov-Ungleichung:
+$\mathbb{P}(X \geq c) \leq \frac{\mathbb{E}[X]}{c}.$
+$H_n=\sum_{i=1}^{n}\frac{1}{i} \approx ln(n) + \gamma$\\
+Striling Formel: $n! \approx \sqrt{2 \pi n} \cdot \left(\frac{n}{e}\right)^n$
+
+$\sum_{k=0}^{\infty} ar^k = \frac{a}{1 - r}, \quad \text{für } |r| < 1.$
+
+
+$f \in O(g) \Leftrightarrow f \text{wächst asymtotisch höchstens so schnell wie g}$\\
+$f \in o(g) \Leftrightarrow f \text{wächst asymptotisch echt langsamer als g}$\\
+$f \in \Omega(g) \Leftrightarrow f \text{wächst asymptotisch mindestens so schnell wie g}$\\
+$f \in \omega(g) \Leftrightarrow f \text{wächst asymptotisch echt schneller als g}$\\
+$f \in \Theta(g) \Leftrightarrow f \text{wächst asymptotisch genau so schnell wie g}$\\
+\section{Weitere Problemdefinitionen}
+\textbf{Minimaler Spannbaum: }Gegeben: ungerichteter, zusammenhängender Graph $G(V,E)$ mit Kantenkosten $c:E\Rightarrow \mathbb{R}_{>0}$. Ziel: Bestimme $E'\subseteq E$ sodass $G(V,E')$ zusammenhängend und $\sum_{e\in E'} c(e)$ minimal. \\
+\textbf{CSP}
+Gegeben ein Graph $G(V,E)$, Funktionen  
+$c:E\rightarrow \mathbb{N}^+$ (cost) und $r:E\rightarrow \mathbb{R}^+$ (resource) auf den Kanten, sowie Start-  und Zielknoten  $s$ und $t$, wollen wir einen Pfad $\pi=v_0v_1\dots v_k$ finden mit $v_0=s$, $v_k=t$, der  
+$\displaystyle \sum_{e\in \pi} c(e)$ minimiert und dabei $\displaystyle \sum_{e\in \pi} r(e)\leq R$ erfüllt.
+$r_{k,j}=\min_:{e=(i,j)} r_{k-c(e)}+r(e)$ \\
+\textbf{Graphisomorphieproblem}\\
+\textbf{Gegeben:} zwei Graphen $G_1(V_1, E_1)$, $G_2(V_2, E_2)$ möchten wir eine bijektive Funktion $\phi : V_1 \rightarrow V_2$ konstruieren, für welche gilt:
+[
+(v, w) \in E_1 \iff (\phi(v), \phi(w)) \in E_2
+]
+\section*{Constrained Shortest Path (CSP) - Dynamische Programmierung}
+\textbf{Algorithmus:}
+\begin{enumerate}
+    \item Führe eine topologische Sortierung des Graphen durch, beginnend beim Startknoten ( s ).
+    \item Initialisiere eine Matrix, wobei die Zeilen den Knoten und die Spalten den möglichen Gesamtwerten entsprechen. Die Einträge ( R{(u,k,v)} ) speichern den minimalen Ressourcenwert für Knoten ( u ) mit Gesamtwert ( k ) und Vorgängerknoten ( v ).
+    \item Bearbeite die Knoten in topologischer Reihenfolge:
+    \begin{itemize}
+        \item Für jeden Knoten ( u ) iteriere über alle ausgehenden Kanten.
+        \item Berechne für jeden Eintrag in der Spalte von ( u ) die neuen Ressourcenwerte ( R{(z,k,u)} ) für die nachfolgenden Knoten ( z ) und aktualisiere die Matrix.
+    \end{itemize}
+    \item Das Ergebnis steht in der letzten Spalte der Matrix. Der oberste Eintrag, der die Ressourcenbeschränkung ( R ) erfüllt, ist die Lösung. Der Pfad kann durch Rückverfolgen der Vorgängerknoten rekonstruiert werden.
+\end{enumerate}
+
+

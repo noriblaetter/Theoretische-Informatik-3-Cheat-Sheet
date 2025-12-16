@@ -1,0 +1,70 @@
+% newCommands.tex
+
+% Definitionen mathematischer Symbole
+\newcommand{\bbN}{\mathbb{N}}  % Natürliche Zahlen
+\newcommand{\bbR}{\mathbb{R}}  % Reelle Zahlen
+\newcommand{\bbA}{\mathbb{A}}  % Allgemein verwendetes Symbol, z.B. affine Räume
+\newcommand{\bbZ}{\mathbb{Z}}  % Ganze Zahlen
+\newcommand{\bbI}{\mathbb{I}}  % Menge I, z.B. für Indizes
+\newcommand{\bbB}{\mathbb{B}}  % Boolesche Werte
+\newcommand{\bbV}{\mathbb{V}}  % Allgemein verwendetes Symbol, z.B. Vektorraum
+\newcommand{\bbK}{\mathbb{K}}  % Allgemein verwendetes Symbol, z.B. Körper
+\newcommand{\bbC}{\mathbb{C}}  % Komplexe Zahlen
+
+% Spezielle Symbole und Befehle
+\newcommand{\bl}{\square}  % Leeres Quadrat, z.B. für Beweise
+\newcommand{\rightarrowitem}{\item[\glqq$\Rightarrow$\grqq]}  % Listenpunkt mit Pfeil nach rechts
+\newcommand{\leftarrowitem}{\item[\glqq$\Leftarrow$\grqq]}    % Listenpunkt mit Pfeil nach links
+\newcommand{\subsetitem}{\item[\glqq$\subseteq$\grqq]}        % Listenpunkt mit Teilmenge
+\newcommand{\supsetitem}{\item[\glqq$\supseteq$\grqq]}        % Listenpunkt mit Obermenge
+\newcommand{\iaitem}{\item[\textit{IA:}]}                     % Listenpunkt für Induktionsanfang
+\newcommand{\isitem}{\item[\textit{IS:}]}                     % Listenpunkt für Induktionsschritt
+\newcommand{\neitem}{\item[\glqq$\ne$\grqq]}                  % Listenpunkt mit Ungleichheitssymbol
+
+% Listen und Textformatierung
+\newcommand{\itm}[1]{\item[\textbf{#1)}]}  % Fettgedruckter Listenpunkt
+\newcommand{\smc}[1]{\textbf{\textsc{#1}}} % Fettgedruckter Small Caps Text
+
+% Weitere Symbole und Befehle für Ausdrücke
+\newcommand{\aexp}{\textrm{Aexp}}  % Arithmetische Ausdrücke
+\newcommand{\bexp}{\textrm{Bexp}}  % Boolesche Ausdrücke
+\newcommand{\impcmd}{\textrm{Cmd}} % Befehle
+
+% Komplexitätsklassen
+\newcommand{\co}{\textbf{\textsc{Co}}}      % Komplexitätsklasse Co
+
+\newcommand{\nspace}{\textrm{\color{blue}NSPACE}}  % Nichtdeterministischer Speicherplatz
+\newcommand{\dspace}{\textrm{\color{blue}DSPACE}}  % Deterministischer Speicherplatz
+\newcommand{\pspace}{\textrm{\color{blue}PSPACE}}  % Polynomialer Speicherplatz
+\newcommand{\npspace}{\textrm{\color{blue}NPSPACE}}
+
+\newcommand{\ndspace}{\textrm{X\color{blue}SPACE}} % Erweiterter Speicherplatz
+\newcommand{\lspace}{\textrm{\color{blue}L}}       % Logarithmischer Speicherplatz
+\newcommand{\nlspace}{\textrm{\color{blue}NL}}     % Nichtdeterministischer Logarithmischer Speicherplatz
+\newcommand{\polylspace}{\textrm{\color{blue}polyL}}% Polynomialer Logarithmischer Speicherplatz
+
+\newcommand{\ntime}{\textrm{\color{purple}NTIME}}  % Nichtdeterministische Zeit
+\newcommand{\dtime}{\textrm{\color{purple}DTIME}}  % Deterministische Zeit
+\newcommand{\ptime}{\textrm{\color{purple}P}}      % Polynomiale Zeit
+\newcommand{\nptime}{\textrm{\color{purple}NP}}    % Nichtdeterministische Polynomiale Zeit
+\newcommand{\npc}{\textrm{\color{purple}NPC}}  
+\newcommand{\exptime}{\textrm{\color{purple}EXP}}      
+\newcommand{\nexptime}{\textrm{\color{purple}NEXP}}    
+
+% Formatierungen für Beweise und Definitionen
+\newcommand{\beweis}{\textbf{\textit{\color{ForestGreen}Beweis}}}  % Formatierter Beweis
+\newcommand{\define}[1]{{\color{teal}\textbf{#1}}}                 % Formatierte Definition
+\newcommand{\longdefine}[1]{{\color{ForestGreen}\textrm{#1}}}      % Formatierte lange Definition
+
+% Sonstige Befehle
+\newcommand{\norm}[1]{\left|\left| #1 \right|\right|}  % Norm von etwas
+\newcommand{\tab}{\hspace*{15mm}}                      % Einfügen eines Tabs
+\newcommand{\absval}[1]{\left|#1\right|}               % Absolutwert von etwas
+
+\setlength{\parskip}{0pt}  % Abstand zwischen Absätzen
+\setlength{\parindent}{0pt} % Einzug zu Beginn eines Absatzes
+
+\definecolor{darkpink}{rgb}{0.8, 0.0, 0.5}
+
+\newtheorem*{cor}{Korollar}
+\newtheorem*{lem}{Lemma}

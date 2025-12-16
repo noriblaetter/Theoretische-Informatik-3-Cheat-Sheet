@@ -1,0 +1,36 @@
+\section{Dynamisches Programmieren} 
+
+\subsection{Backpack Problem}
+\textbf{Gegeben:} $I=\{1, 2, 3, \dots, n \}$,
+Wertefunktion $w:I \rightarrow \mathbb{N}$,\\
+Gewichtsfunktion $g: I\rightarrow \mathbb{N}$,
+Maximalgewicht $G\in \mathbb{N}$,\\
+\textbf{Gesucht:} $I'\subseteq I$ mit $\max( \sum_{i \in I'} w(i))$ und $\sum_{i \in I'} g(i) \leq G$.\\
+$R(i,k)$ - minimale Gewicht des Rucksacks, der aus $\{1,....,i\}$  besteht und Wert $k$ hat, dann gilt: 
+\[
+	R(i,k)=\min (R(i-1,k), R(i-1,k-w(i))+g(i))
+\]
+Lfz.: $O(n \sum_{i\in I} w(i))$. Nur für unär kodierte Eingaben in Polyzeit, sonst in NP - Pseudopolynomiell (schwach NP hart).\\
+\\
+%Tabelle:
+%TODO:
+
+\subsection{Constrained Shortest Path}
+\textbf{Gegeben:} Graph $G=(V,E)$, 
+$c:E\rightarrow \mathbb{N}^+$ (cost), 
+$r:E\rightarrow \mathbb{R}^+$ (resource),
+Start-/Zielknoten  $s$ und $t$,
+Resourcenschranke R\\
+\textbf{Gesucht:} Pfad $\pi=v_0v_1\dots v_k$ mit $v_0=s$, $v_k=t$,  mit
+$min(\displaystyle \sum_{e\in \pi} c(e))$ und
+$\displaystyle \sum_{e\in \pi} r(e)\leq R$.\\
+\( k_{R,j} \) minimale Kosten eines Pfades von \( s \) nach \( j \), der die Ressourcen höchstens \( R\) hat.
+\[
+    k_{R,j} = \min_{(j,i) \in E, R-r(i,j) \geq 0} \left( k_{R-r(i,j),i} + c(i,j) \right)
+    \]
+
+
+\subsection{FPTAS durch Skalierung}
+Alg für ein Optimierungsproblem eine Näherungslösung 
+mit garantierter Qualität in polynomieller Zeit berechnet, wobei die Laufzeit polynomiell sowohl in der Eingabegröße 
+\( n \) als auch in \( \frac{1}{\epsilon} \) ist.

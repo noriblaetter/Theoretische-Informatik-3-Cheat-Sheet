@@ -1,0 +1,54 @@
+\section{Graphenalgorithmen}
+\section{DFS}
+\begin{verbatim}
+DFS(v)
+  erreichbar[v] = true
+  for all e = {v, w}
+    if erreichbar[w] = false
+      DFS(w)
+\end{verbatim}
+Es gilt für eine Kante $e=(v,w)\in E$:
+\begin{itemize}
+    \item $e\in T\cup F \Leftrightarrow $ \texttt{dfsnum[v]<dfsnum[w]} $\land$ \texttt{compnum[v]>compnum[w]}
+    \item $e\in B \Leftrightarrow $ \texttt{dfsnum[v]>dfsnum[w]} $\land$ \texttt{compnum[v]<compnum[w]}
+    \item $e\in C \Leftrightarrow $ \texttt{dfsnum[v]>dfsnum[w]} $\land$ \texttt{compnum[v]>compnum[w]}
+\end{itemize}
+\includegraphics[width=6.5cm]{chapter/images/klasssenKanten.PNG}
+Eine bijektive Funktion $\phi:V\rightarrow \{1,\dots,n\}$ heißt \emph{topologische Sortierung} eines
+gerichteten azyklischen Graphen $G(V,E)$ falls gilt:
+\[
+    \forall e=(v,w): \phi(v)\leq \phi(w)
+\]
+Alternativ können wir die SZHKs wie folgt berechnen O(n+m): 
+\begin{enumerate}\itemsep=0pt
+\item Berechne für alle Knoten v in G compnum(v)
+\item Berechne den Graph G' durch Umdrehen aller Kanten
+\item Lasse DFS auf G' laufen (Knotenreihenfolge=absteigende compnum)
+\item Jeder dadurch in G' berechnete Spannbaum ist eine SZHK
+\end{enumerate}
+Berechnung kürzester Wege:
+Sei $U\subseteq V$, sodass $v\notin U \Rightarrow$ $\forall e=(v,w)$: $dist[v]+c(v,w)\geq dist[w]$.
+\begin{algorithmic}
+    \State \rule{\linewidth}{0.4pt}
+    \State $U \gets \{s\}$
+    \ForAll{$v$}
+        \State $dist[v] \gets \infty$
+    \EndFor
+    \State $dist[s] \gets 0$
+
+    \While{$U$ is not empty}
+        \State Choose and remove some element $v$ from $U$
+        \ForAll{edges $e = (v, w)$}
+            \If{$dist[v] + c(v, w) < dist[w]$}
+                \State $dist[w] \gets dist[v] + c(v, w)$
+                \State $U \gets U \cup \{w\}$
+            \EndIf
+        \EndFor
+    \EndWhile
+    \State \rule{\linewidth}{0.4pt}
+\end{algorithmic}
+\subsection{Contraction Hierachies}
+Preprocessing: Kontrahiere Knoten (Knoten löschen), und shortcuts einfügen. 
+Level ist Zeitpunkt der Kontraktion, gebe Kontraktionsreihenfolge und Shortcuts aus.
+Routenberechnung: Von beiden Enden Dijikstra ausführen, nur möglich zu Knoten gleichen Levels o. höheren Levels zu gelangen.
+Die Distanzlabel sind alle erreichbaren Knoten vom Anfang. 

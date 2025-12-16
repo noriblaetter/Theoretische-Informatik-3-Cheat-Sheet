@@ -1,0 +1,43 @@
+% LaTeX template for storing much information in four rows on one page
+%
+\documentclass{article}
+
+% Eingebundene tex Dateien
+\input{style/packages.tex}
+\input{style/newCommands.tex}
+
+% Settings
+\pagenumbering{gobble}
+\titleformat*{\section}{\tiny\bfseries}
+\titleformat*{\subsection}{\tiny\bfseries}
+\titleformat*{\subsubsection}{\tiny\bfseries}
+\titleformat*{\paragraph}{\tiny\bfseries}
+
+% Formatierung Section, Subsection, Subsubsection
+\titlespacing*{\section}
+{0pt}{3pt plus 1pt}{1pt plus 1pt}
+\titlespacing*{\subsection}
+{0pt}{3pt plus 1pt}{1pt plus 1pt}
+\titlespacing*{\subsubsection}
+{0pt}{3pt plus 1pt}{1pt plus 1pt}
+
+% Seitenränder
+\geometry{
+	top=32pt,
+	left=34pt,
+	bottom=32pt,
+	right=34pt	
+}
+
+
+
+%\floatsetup[figure]{capposition=beside,capbesideposition={top,right},heightadjust=object,capbesideframe=no}
+
+% Document
+\begin{document}
+	\tiny
+	\begin{multicols*}{4} % 4 Spalten 
+% Inhalt einbinden
+\input{chapter/inhalt.tex}
+\end{multicols*}
+\end{document}

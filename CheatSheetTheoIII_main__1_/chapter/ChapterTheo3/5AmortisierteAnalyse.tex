@@ -1,0 +1,39 @@
+\section{Amortisierte Analyse}
+\subsection{{Allgemein}}
+\textbf{Inkrement:}\emph{Potenzialfunktion} $\phi: \mathcal{S} \rightarrow \mathbb{N}$\\
+Man wählt $\phi$ so, dass $acost = O(1)$.
+
+$acost(op)=rcost(op) +\phi(s_{i+1})-\phi(s_i)$\\
+\\
+$\sum_{i=1}^l acost(op_i) = \sum_{i=1}^l (rcost(op_i)-\phi(s_i)+\phi(s_{i+1})) = \sum_{i=1}^l rcost(op_i) + \phi(s_{l+1})-\phi(s_1)$ und somit\\
+\\
+$\frac{1}{l} \sum_{i=1}^l rcost(op_i)= \frac{1}{l}\sum_{i=1}^l (acost(op_i) +\phi(s_1)-\phi(s_{l+1})) $\\
+$= \frac{O(l)+\phi(s_1)-\phi(s_{l+1})}{l}=O(1)$
+
+für große $n$ soweit $\phi$ unabhängig von der Länge der Sequenz gewählt ist.\\
+
+Inkrementzähler: letztes Bit flippt $2^k-1$ mal (immer), vorletztes jedes 2.mal, jeds 4.mal...
+
+
+\subsection{{2-4-Bäume}}
+Innere Knoten mit i Kinderen haben i-1 Schlüssel. Der i-te Schlüssel ist das gr. Element im Teilbaum des i-ten Kindes.
+Einfügen(Spalten): $O(log(n))$ wenn bis zur Wurzel hoch sonst $O(1)$.
+Löschen(Stehlen, Verschmelzen): $O(log(n))$ evtl. $O(1)$.
+\\
+\textbf{Ziel:} Beweisen, dass amortisierte Kosten für Split, Verschmelzen $O(1)$ sind.\\
+\textbf{Potenzialfunktion:}
+$\phi(T):=2\cdot \#\mbox{Grad-1-Knoten}+ 1 \cdot \#\ Grad-2-Knoten +0\cdot \#\mbox{Grad-3-Knoten} +0\cdot \#\mbox{Grad-3-Knoten}+2\cdot \#\mbox{Grad-4-Knoten}+4\cdot \#\mbox{Grad-5-Knoten}$\\
+\\
+\textbf{Sortieren vorsortierte Folgen:}
+Sortieren durch wiederholtes Einfügen von $X_{i+1}$. Vom rechtesten Blatt aufwärts gehen bis Knoten v gr. Schlüssel als $x_{i+1}$ hat. 
+Dann Suche abwärts. $O(1+h(v))$\\
+$X_{i+1}$ kann in amort. Zeit $O(1+log(max(1,f_{i+1})))$ eingefügt werden.
+Insgesamt also $O(n+m\ log(\frac{n+F}{n}))$.
+
+\textbf{Finger-Search:} $O(log|i-j|)$\\  unbalanciertes, rekursives sortieren in optimaler Zeit $O(n\log n)$
+Baum ist niveau-verbundener 2-4 Baum. Wenn Finger hoch geht verdoppeln sich die betrachteten Blätter.
+Baum wird durch Pointer ergänzt und beim linkesten Blatt angesetzt. Weiter hoch gehen bis v erreicht wird,
+dass x unter linkerNachbar(v), v, rechterNachbar(v) liegt. $O(h(v))$
+
+\textbf{Mischen}
+Folgen, die als 2-4-Bäume vorliegen in Zeit $O(\log {m+n \choose n})$ mischen.\\

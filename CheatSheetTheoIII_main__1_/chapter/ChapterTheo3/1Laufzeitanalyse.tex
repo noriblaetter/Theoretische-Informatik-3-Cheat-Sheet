@@ -1,0 +1,52 @@
+\section{Laufzeitanalyse}
+\subsection{BubbleSort}
+Lfz. Immer \(O(n^2)\)
+\begin{algorithmic}
+    \State \rule{\linewidth}{0.4pt}
+    \Procedure{BubbleSort}{$A, n$}
+        \State $i \gets n$
+        \While{$i > 1$}
+            \State $j \gets 1$
+            \While{$j < i$}
+                \If{$A[j] > A[j+1]$}
+                    \State Swap($A[j]$, $A[j+1]$)
+                \EndIf
+                \State $j \gets j + 1$
+            \EndWhile
+            \State $i \gets i - 1$
+        \EndWhile
+    \EndProcedure
+    \State \rule{\linewidth}{0.4pt}
+\end{algorithmic}
+\begin{algorithmic}
+    \State \rule{\linewidth}{0.4pt}
+    \Procedure{MergeSort}{$A[1 \dots n]$}
+        \If{$n < 2$}
+            \State \Return
+        \EndIf
+        \State $m \gets \lfloor n/2 \rfloor$
+        \State Copy $A[1 \dots m]$ to $B[1 \dots m]$
+        \State Copy $A[m+1 \dots n]$ to $C[1 \dots (n-m)]$
+        \State \Call{MergeSort}{$B[1 \dots m]$}
+        \State \Call{MergeSort}{$C[1 \dots (n-m)]$}
+        \State Merge $B$ and $C$ into $A$
+        \State \Return
+    \EndProcedure
+    \State \rule{\linewidth}{0.4pt}
+\end{algorithmic}
+
+\section{Laufzeit Heapaufbau in O(n)}
+\textbf{Eingabe:} Array \(A\) mit der Annahme, dass $(\forall i \in \text{top} + 1, n - 1]\ $)  gilt: 
+A[i] \leq A[2i + 1] \quad \text{und} \quad A[i] \leq A[2i + 2].
+\textbf{Ausgabe:}  Ein Array \(A\), wobei die Heap-Eigenschaft für alle Knoten von \(\text{top}\) bis \(n - 1\) gilt.
+Rufe \textit{heapify} für \(n - 1\) Elemente auf, dann für \(n - 2\), und so weiter.
+\textbf{Kosten:} Höhe
+\(\Rightarrow\) \textbf{Gesamtkosten: }
+$1 \cdot \frac{n}{2} + 2 \cdot \frac{n}{4} + 3 \cdot \frac{n}{8} + 4 \cdot \frac{n}{16} + \dots \approx O(n).$ \\
+\subsection{Heapsort mit MinHeap}
+Insert, heapify, removeMin, changeKey $O(log(n))$\\
+Heap Aufbau mittel Einfügen $O(n\ log(n))$\\
+BottomUP Aufbau in $O(n)$
+$\#$ Knoten auf höhe h: $\frac{n}{2^{n+1}}$\\
+Heap d. Höhe h hat max $2^h-1$ Knoten
+Heapsort $O(n\log(n))$ \\
