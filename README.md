@@ -67,6 +67,7 @@ Digga mach einfach Overleaf.
 - Etwas Platz ist freigehalten für eigene Notizen oder aufmunternde Sprüche
 - Die `alt/`-Verzeichnis enthält frühere Versionen und Kapitelzuschnitte
 - Alle Kapitel sind modular aufgebaut und können einzeln bearbeitet werden
+- Lernen auf eigene Gefahr, eventuelle Fehlern können enthalten sein, haben zum Bestehen aber gereicht.
 
 ## 🎯 Zielgruppe
 
